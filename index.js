@@ -1,4 +1,5 @@
 
+document.addEventListener('DOMContentLoaded', function () {
     const form = document.getElementById('contactForm');
     const formStatus = document.getElementById('formStatus');
     const cvBtn = document.getElementById('downloadCvBtn');
@@ -10,19 +11,11 @@
     if (form) {
         form.noValidate = true;
 
-        form.addEventListener('submit', function (event) {
-            event.preventDefault();
-
-            if (successPopup) {
-                successPopup.classList.add('show');
-            }
-
+        form.addEventListener('submit', function () {
             if (formStatus) {
                 formStatus.className = 'form-status';
-                formStatus.textContent = '';
+                formStatus.textContent = 'Sending...';
             }
-
-            form.reset();
         });
     }
 
@@ -54,4 +47,5 @@
             }
         });
     }
+});
 
